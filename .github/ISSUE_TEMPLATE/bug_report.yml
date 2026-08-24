@@ -1,0 +1,75 @@
+name: Bug report
+description: Report reproducible behavior that is not working as expected.
+title: "[Bug]: "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Search existing issues first and do not include secrets or private production data.
+
+  - type: input
+    id: version
+    attributes:
+      label: Project version
+      description: Provide a release tag, image tag, or commit SHA.
+      placeholder: v0.1.0 or 0123456
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant operating system, architecture, runtime, browser, and dependency versions.
+      placeholder: Ubuntu 24.04, amd64, Docker Engine 29.0.1, Firefox 142
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe what happened and its impact.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest complete sequence that reproduces the problem.
+      placeholder: |
+        1. Configure ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Explain what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs and additional context
+      description: Paste minimal redacted logs, screenshots, configuration, or other useful context.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, tokens, private infrastructure details, and identifying production data.
+          required: true
+        - label: This is not a security vulnerability. Security reports must use the private reporting flow.
+          required: true
